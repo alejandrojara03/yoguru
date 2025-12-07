@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yogurú - Sitio Completo</title>
+  <meta name="description" content="Yogurú - Yogurt Natural Artesanal. Productos, pedidos y contacto." />
+  <style>
+    /* Fondos superiores e inferiores */
+    body::before{
+      content:"";
+      position:fixed;
+      top:0;left:0;width:100%;height:260px;
+      background:url('superior.png') center/cover no-repeat;
+      z-index:-2;
+    }
+    body::after{
+      content:"";
+      position:fixed;
+      bottom:0;left:0;width:100%;height:260px;
+      background:url('inferior.png') center/cover no-repeat;
+      z-index:-2;
+      opacity:0.85;
+    }
+    :root{--green:#88A388;--cream:#F7EEDB;--brown:#C9A67B;--dark:#23303f;--muted:#64757a}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin:0;color:var(--dark);background:linear-gradient(180deg,#fffaf2 0%, #ffffff 100%)}
+    a{color:var(--green);text-decoration:none}
+    header{background:linear-gradient(90deg,var(--cream),#fff);padding:18px 28px;display:flex;align-items:center;gap:16px;box-shadow:0 6px 18px rgba(15,20,25,0.03)}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:56px;height:56px;border-radius:12px;background:var(--green);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
+    nav{margin-left:auto}
+    nav a{margin-left:18px;font-weight:600;color:var(--muted)}
+    .container{max-width:1150px;margin:28px auto;padding:0 20px}
+    .hero{display:flex;gap:24px;align-items:center}
+    .hero .media{flex:0 0 420px}
+    .hero img{width:100%;border-radius:12px;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,0.06)}
+    .hero .copy{flex:1}
+    h1{margin:0;font-size:32px}
+    p.lead{color:var(--muted);margin-top:8px}
+    .btn{background:var(--green);color:#fff;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+    .btn.alt{background:transparent;border:2px solid var(--green);color:var(--green)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 8px 24px rgba(15,20,25,0.04)}
+    .card h3{margin:0 0 8px}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+    .product{background:#fff;border-radius:12px;padding:12px;text-align:center}
+    .product img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+    footer{padding:18px 0;text-align:center;color:#6f7b7a;font-size:14px;margin-top:30px}
+    /* Chat widget */
+    .chat-widget{position:fixed;right:18px;bottom:18px;width:380px;max-width:92%;z-index:999}
+    .chat-card{background:#fff;border-radius:12px;box-shadow:0 18px 60px rgba(10,20,20,0.12);overflow:hidden}
+    .chat-header{display:flex;gap:12px;align-items:center;padding:12px;border-bottom:1px solid #f0f3f2}
+    .chat-history{height:320px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+    .bubble{max-width:78%;padding:10px 12px;border-radius:12px;background:#f3f7f6;color:#0d2722}
+    .bubble.bot{background:#eefaf5;align-self:flex-start}
+    .bubble.user{background:var(--cream);align-self:flex-end}
+    .chat-controls{display:flex;gap:8px;padding:12px;border-top:1px solid #f0f3f2}
+    .chat-controls input{flex:1;padding:10px;border-radius:10px;border:1px solid #e7ecea}
+    .faq{display:grid;gap:10px;margin-top:12px}
+    @media(max-width:980px){.hero{flex-direction:column}.grid-3{grid-template-columns:1fr}.products{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="mark">Y</div><div><strong>Yogurú</strong><div style="font-size:13px;color:var(--muted)">Yogurt Natural Artesanal</div></div></div>
+  <nav>
+    <a href="#productos">Productos</a>
+    <a href="#sabores">Sabores</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="hero">
+    <div class="media card">
+      <img id="hero-img" src="principal1.jpeg" alt="Yogurú - Yogurt Natural">
+    </div>
+    <div class="copy">
+      <h1>Yogurú — Yogurt Natural Artesanal</h1>
+      <p class="lead">Hecho en Perú con ingredientes locales y sin preservantes. Texto limpio, cremoso y con sabor real. Ideal para desayunos, post-entreno y snacks saludables.</p>
+      <div style="margin-top:12px;display:flex;gap:12px"><button class="btn" id="btn-order">Ordenar por WhatsApp</button><button class="btn alt" id="btn-suscribe">Suscribirme</button></div>
+      <div class="grid-3" style="margin-top:18px">
+        <div class="card"><h3>100% Natural</h3><p class="small">Sin aditivos ni preservantes</p></div>
+        <div class="card"><h3>Artesanal</h3><p class="small">Producción local y responsable</p></div>
+        <div class="card"><h3>Sabores</h3><p class="small">Natural, Cacao, Durazno, Lucúma, Maracuyá Fresa y Mora</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="productos">
+    <h2 style="margin-top:28px">Nuestros Productos</h2>
+    <div class="products">
+      <div class="product card"><img src="original.png" alt="Yogurú - Natural"><h4>Yogurú Natural 350 ml</h4><p class="small">Cremoso, fresco y sin azúcar añadida. 100% natural.</p></div>
+      <div class="product card"><img src="cacao.png" alt="Yogurú - Cacao"><h4>Yogurú Cacao 350 ml</h4><p class="small">Con cacao peruano. Sabor intenso y saludable.</p></div>
+      <div class="product card"><img src="durazno.jpeg" alt="Yogurú - Durazno"><h4>Yogurú Durazno 350 ml</h4><p class="small">Con fruta real. Dulce, suave y refrescante.</p></div>
+      <div class="product card"><img src="lucuma.jpeg" alt="Yogurú - Lucuma"><h4>Yogurú Lucuma 350 ml</h4><p class="small">Sabor peruano tradicional. Cremoso y naturalmente dulce.</p></div>
+      <div class="product card"><img src="maracuya.jpeg" alt="Yogurú - Maracuya"><h4>Yogurú Maracuya 350 ml</h4><p class="small">Refrescante, cítrico y equilibrado.</p></div>
+      <div class="product card"><img src="fresa.png" alt="Yogurú - Fresa"><h4>Yogurú Fresa 350 ml</h4><p class="small">Hecho con fresa natural. Suave y agradable.</p></div>
+      <div class="product card"><img src="mora.png" alt="Yogurú - Mora"><h4>Yogurú Mora 350 ml</h4><p class="small">Ligero toque ácido, antioxidante y muy natural.</p></div>    
+    </div>
+  </section>
+
+  <section id="sabores">
+    <h2 style="margin-top:28px">Sabores destacados</h2>
+    <div class="products">
+      <div class="product card"><img src="original.png" alt="Fresa"><h4>Fresa</h4></div>
+      <div class="product card"><img src="fresa.png" alt="Mango"><h4>Mango</h4></div>
+      <div class="product card"><img src="mora.png" alt="Arandano"><h4>Arándano</h4></div>
+    </div>
+  </section>
+
+  <section id="nosotros">
+    <h2 style="margin-top:28px">Nosotros</h2>
+    <div class="card" style="margin-top:10px">
+      <p>Yogurú nace de la pasión por lo natural y la alimentación consciente. Somos una MYPE peruana que elabora yogurt artesanal, priorizando la frescura, el sabor y la sostenibilidad. Trabajamos con productores locales y procesos que respetan la calidad del ingrediente.</p>
+      <p class="small">Misión: ofrecer productos saludables y sabrosos que conecten con un estilo de vida natural. Visión: ser la marca artesanal de referencia en Lima y expandirnos a otras regiones con distribución refrigerada.</p>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2 style="margin-top:28px">Contacto</h2>
+    <div class="card" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+      <div style="flex:1">
+        <p class="small">¿Quieres hacer un pedido o tienes dudas? Contáctanos por WhatsApp o deja tu mensaje.</p>
+        <p><strong>WhatsApp:</strong> <a href="#" id="wa-link">Abrir WhatsApp</a></p>
+        <p><strong>Email:</strong> <span id="email">hola@yoguru.pe</span></p>
+        <p><strong>Ubicación:</strong> Lima, Perú</p>
+      </div>
+      <div style="flex:1">
+        <form id="contact-form">
+          <label class="small">Nombre</label>
+          <input name="name" required style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #eee">
+          <label class="small" style="margin-top:8px;display:block">Mensaje</label>
+          <textarea name="message" required style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #eee"></textarea>
+          <div style="margin-top:10px"><button class="btn" type="submit">Enviar mensaje</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div style="max-width:1150px;margin:10px auto;padding:0 20px;text-align:center;color:var(--muted)">© Yogurú 2025 · Hecho en Perú · Síguenos en Instagram: <a href="https://www.instagram.com/yoguru.artesanal/">@yoguru.artesanal</a></div>
+</footer>
+
+<!-- Chat widget (botón para abrir) -->
+<button id="chat-toggle" style="position:fixed;right:18px;bottom:18px;background:var(--green);color:#fff;border:none;border-radius:50%;width:60px;height:60px;cursor:pointer;font-size:26px;z-index:998;box-shadow:0 8px 22px rgba(0,0,0,0.18)">💬</button>
+<div class="chat-widget" id="chat-widget" aria-hidden="true" style="display:none">
+<div class="chat-widget" id="chat-widget" aria-hidden="false">
+  <div class="chat-card">
+    <div class="chat-header">
+      <div style="width:44px;height:44px;border-radius:8px;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700">Y</div>
+      <div>
+        <strong>Asistente Yogurú</strong>
+        <div style="font-size:13px;color:var(--muted)">Respuestas rápidas sobre productos y pedidos</div>
+      </div>
+    </div>
+    <div class="chat-history" id="chat-history"></div>
+    <div class="chat-controls">
+      <input id="chat-input" placeholder="Escribe tu pregunta..." aria-label="Escribe tu pregunta">
+      <button class="btn" id="chat-send">Enviar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- CONFIGURE AQUÍ ---
+const WHATSAPP_NUM = '+51900000000'; // REEMPLAZA por tu número real
+const BRAND = 'Yogurú';
+
+// Simple KB (puedes ampliar con más entradas o integrarlo con un NLU externo)
+const KB = [
+  {q:['whatsapp','contacto','pedir','pedido','wa','ordenar'], a:'Puedes escribirnos directamente por WhatsApp aquí 👉 https://wa.me/' + WHATSAPP_NUM.replace('+','')}, 
+  {q:['preserv','conservant','conservantes','sin preservantes'], a:'No, ' + BRAND + ' es 100% natural y no contiene preservantes ni aditivos.'},
+  {q:['horario','horarios','cuando abre','cuando'], a:'Nuestro horario de atención es de lunes a sábado, de 8:00 a 18:00.'},
+  {q:['precio','costo','precio de','cuesta'], a:'Los precios varían según el tamaño y el sabor. Contáctanos por WhatsApp para la lista actualizada.'},
+  {q:['envio','delivery','entrega','reparto'], a:'Realizamos envíos en Lima Metropolitana con reparto refrigerado para garantizar frescura.'},
+  {q:['sabores','sabor','fresa','mango','arándano','natural'], a:'Disponemos de sabores: Natural, Fresa, Mango y Arándano.'},
+  {q:['mayor','por mayor','al por mayor'], a:'Ofrecemos ventas al por mayor para tiendas y restaurantes. Escríbenos por WhatsApp con la cantidad.'},
+  {q:['suscrib','suscripción','suscribirme'], a:'Tenemos un plan de suscripción semanal. Contáctanos por WhatsApp para inscribirte.'}
+];
+
+function addBubble(text, who='bot'){
+  const history = document.getElementById('chat-history');
+  const el = document.createElement('div');
+  el.className = 'bubble ' + (who==='user' ? 'user' : 'bot');
+  el.textContent = text;
+  history.appendChild(el);
+  history.scrollTop = history.scrollHeight;
+}
+
+function findAnswer(msg){
+  const t = msg.toLowerCase();
+  for(const item of KB){
+    for(const k of item.q){
+      if(t.includes(k)) return item.a;
+    }
+  }
+  return null;
+}
+
+// events
+document.getElementById('chat-send').addEventListener('click', ()=>{
+  const input = document.getElementById('chat-input');
+  const txt = input.value.trim(); if(!txt) return;
+  addBubble(txt,'user'); input.value='';
+  addBubble('Escribiendo...','bot');
+  setTimeout(()=>{
+    const h = document.getElementById('chat-history');
+    if(h.lastChild && h.lastChild.textContent==='Escribiendo...') h.removeChild(h.lastChild);
+    const ans = findAnswer(txt);
+    if(ans){ addBubble(ans,'bot'); addBubble('¿Deseas que te enviemos esto por WhatsApp? Haz clic en Ordenar o Contacto.','bot'); }
+    else{ addBubble('¡Buena pregunta! No tengo la respuesta exacta. ¿Quieres que te pongamos en contacto con un agente por WhatsApp?','bot'); }
+  },700);
+});
+
+// enter key
+document.getElementById('chat-input').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('chat-send').click(); }});
+
+// whatsapp links
+document.getElementById('btn-order').addEventListener('click', ()=>{ window.open('https://wa.me/' + WHATSAPP_NUM.replace('+','') + '?text=' + encodeURIComponent('Hola! Quiero hacer un pedido de Yogurú.'),'_blank'); });
+
+// subscribe button - opens wa with prefilling
+document.getElementById('btn-suscribe').addEventListener('click', ()=>{ window.open('https://wa.me/' + WHATSAPP_NUM.replace('+','') + '?text=' + encodeURIComponent('Hola! Me interesa la suscripción semanal de Yogurú.'),'_blank'); });
+
+// contact form send (client-side simulation, can be wired to backend)
+document.getElementById('contact-form').addEventListener('submit',(e)=>{ e.preventDefault(); const name = e.target.name.value; const msg = e.target.message.value; alert('Gracias, ' + name + '. Recibimos tu mensaje. Te contactaremos pronto.'); e.target.reset(); });
+
+// initial greeting
+addBubble('¡Hola! Soy el asistente virtual de ' + BRAND + '. Pregúntame por sabores, envíos, precios o suscripciones.','bot');
+
+// convenience: set wa link in footer
+const waLink = document.getElementById('wa-link'); waLink.href = 'https://wa.me/' + WHATSAPP_NUM.replace('+',''); waLink.textContent = 'Enviar mensaje por WhatsApp';
+
+// toggle chatbot
+const toggleBtn = document.getElementById('chat-toggle');
+const widget = document.getElementById('chat-widget');
+toggleBtn.addEventListener('click', ()=>{
+  if(widget.style.display === 'none'){ widget.style.display='block'; }
+  else{ widget.style.display='none'; }
+});
+
+</script>
+</body>
+</html>
